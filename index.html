@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>詹子萱 — 個人履歷 (最終版)</title>
+    <style>
+        /* CSS 樣式整合 */
+        :root{--bg:#f6f7fb;--card:#ffffff;--accent:#6c63ff;--muted:#6b7280}
+        *{box-sizing:border-box}
+        body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans CJK TC", "Helvetica Neue", Arial; background:linear-gradient(180deg,var(--bg),#ffffff);color:#111}
+        .container{max-width:1000px;margin:36px auto;padding:24px}
+        .card{background:var(--card);border-radius:14px;padding:28px;box-shadow:0 8px 24px rgba(16,24,40,0.06)}
+        
+        /* HEADER 和照片樣式 */
+        header{display:flex;gap:20px;align-items:center}
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%; /* 確保圓形 */
+            object-fit: cover; /* 確保圖片不變形 */
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 標題和結構樣式 */
+        h1{margin:0;font-size:26px}
+        .subtitle{color:var(--muted);margin-top:6px}
+        .meta{margin-left:auto;text-align:right}
+        .contact-info { margin-top: 10px; font-size: 14px; }
+        .contact-info div { margin-bottom: 5px; }
+        .btn{padding:8px 12px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+        main{display:grid;grid-template-columns:1fr 320px;gap:24px;margin-top:20px}
+        section, aside { padding: 18px; border-radius: 12px; border: 1px solid rgba(16,24,40,0.03); background: #fff; }
+        h2{margin:0 0 12px 0;font-size:16px; color: var(--accent); }
+        p{margin:0 0 8px 0;color:#222}
+        .muted{color:var(--muted);font-size:14px}
+        ul{padding-left:18px;margin:8px 0}
+        .skill-list{display:flex;flex-wrap:wrap;gap:8px; list-style: none; padding-left: 0; }
+        .skill{background:rgba(99,102,241,0.12);padding:6px 10px;border-radius:999px;font-size:13px; color: var(--accent); }
+        @media (max-width:880px){main{grid-template-columns:1fr;} .meta{text-align:left;margin-left:0}}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            
+            <header>
+                <img src="my_photo.jpeg" alt="個人頭像" class="profile-photo">
+                
+                <div>
+                    <h1>詹子萱（Tzu‑Hsuan, Chan）</h1>
+                    <div class="subtitle">亞洲大學 經營管理系 · 大一</div>
+                    <div class="muted">目標：結合企業管理與表演藝術經驗，投入活動策劃 / 文化管理 / 企劃類職務</div>
+                </div>
+
+                <div class="meta">
+                    <div class="contact-info">
+                        <div class="muted">聯絡資訊</div>
+                        <div>電子郵件：<a href="mailto:jennazhan26@gmail.com">jennazhan26@gmail.com</a></div>
+                    </div>
+                    <div class="contact-info">
+                        <div class="muted">技能標籤</div>
+                        <ul class="skill-list">
+                            <span class="skill">企劃與活動統籌</span>
+                            <span class="skill">影片採訪/剪輯</span>
+                            <span class="skill">溝通協調</span>
+                            <span class="skill">簡報&演說</span>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+                <section>
+                    <h2>自我介紹</h2>
+                    <p>我叫詹子萱，現為亞洲大學經營管理系一年級學生。從小受母親影響熱愛自我管理與承擔責任，並在高中投入表演藝術與影展策劃，擁有舞台表演、活動統籌與紀錄片拍攝經驗。喜歡透過實作把想法變成可看見的成果，擅長跨團隊溝通與時間管理。</p>
+
+                    <h2 style="margin-top:16px">教育背景</h2>
+                    <div class="timeline">
+                        <div class="item">亞洲大學 — 經營管理系（在學） · 2025.09 — 現在</div>
+                        <div class="item">新民高中 — 表演藝術科（畢業） · 2021 — 2025</div>
+                    </div>
+
+                    <h2 style="margin-top:16px">專業與專案經驗</h2>
+                    <ul>
+                        <li><strong>校園午餐團膳紀錄片（拍攝中）</strong> — 負責採訪、訪談與內容結構規劃。</li>
+                        <li><strong>全國青少年影展 — 統籌</strong> — 負責整體節目安排、工作組分工與放映流程。</li>
+                        <li><strong>畢業製作行政組組長</strong> — 協調兩班合作、節目排程、後勤與示演溝通。</li>
+                    </ul>
+
+                    <h2 style="margin-top:16px">表演與領導</h2>
+                    <ul>
+                        <li>擔任歌唱比賽、表演節目主唱，並多次參與校內外展演。</li>
+                        <li>策展與擔任活動統籌，帶領團隊完成影展與公演。</li>
+                    </ul>
+
+                    <h2 style="margin-top:16px">語言能力</h2>
+                    <ul>
+                        <li>中文（母語）</li>
+                        <li>英文（中等，可做課堂簡短發言與基本商務書信）</li>
+                    </ul>
+
+                </section>
+
+                <aside>
+                    <h2>重要亮點</h2>
+                    <ul>
+                        <li>影展統籌：規劃五個工作組並成功播放獲獎影片</li>
+                        <li>畢製行政組長：跨班協調、排程與執行</li>
+                        <li>紀錄片採訪：已訪談三位受訪者（兩位老師、一位廠商代表）</li>
+                        <li>校慶歌唱比賽第二名（2024）</li>
+                    </ul>
+                    
+                    <h2 style="margin-top:14px">技能細節</h2>
+                    <div class="muted">影片與多媒體</div>
+                    <ul>
+                        <li>採訪 / 逐字稿整理 / 影片剪輯（基本剪輯工具）</li>
+                    </ul>
+                    <div class="muted" style="margin-top:8px">軟技能</div>
+                    <ul>
+                        <li>團隊協作、溝通、時間管理、活動企劃</li>
+                    </ul>
+
+                    <h2 style="margin-top:14px">興趣／其他</h2>
+                    <ul>
+                        <li>劇場與表演藝術</li>
+                        <li>旅行、紀實攝影</li>
+                    </ul>
+
+                    <h2 style="margin-top:14px">作品連結</h2>
+                    <p class="muted">（可將影片、作品集或影片連結放在這裡）</p>
+                    <button class="btn" onclick="setPortfolioLink(event)">設定作品連結</button>
+                </aside>
+            </main>
+
+            <footer>
+                <div class="muted">此履歷表使用單一 HTML 檔案製作並發佈於 GitHub Pages。</div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        function setPortfolioLink(e){
+            e.preventDefault();
+            const url = prompt('請輸入作品集或影片連結 (以 https:// 開頭)：');
+            if(url){
+                e.target.textContent = url;
+                e.target.outerHTML = `<p><a href="${url}" target="_blank">${url}</a></p>`;
+            }
+        };
+        // 匯出 PDF 功能
+        document.querySelector('body').onload = () => {
+             document.querySelector('main').insertAdjacentHTML('beforebegin', '<button class="btn" onclick="window.print()" style="margin-bottom:15px">列印 / 另存為 PDF</button>');
+        };
+    </script>
+</body>
+</html>
