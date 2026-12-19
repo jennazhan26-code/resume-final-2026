@@ -3,55 +3,201 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>詹子萱 — 個人履歷 (最終版)</title>
+    <title>詹子萱（Tzu-Hsuan, Chan）— 個人履歷</title>
     <style>
-        /* CSS 樣式整合 */
-        :root{--bg:#f6f7fb;--card:#ffffff;--accent:#6c63ff;--muted:#6b7280}
-        *{box-sizing:border-box}
-        body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans CJK TC", "Helvetica Neue", Arial; background:linear-gradient(180deg,var(--bg),#ffffff);color:#111}
-        .container{max-width:1000px;margin:36px auto;padding:24px}
-        .card{background:var(--card);border-radius:14px;padding:28px;box-shadow:0 8px 24px rgba(16,24,40,0.06)}
-        
-        /* HEADER 和照片樣式 */
-        header{display:flex;gap:20px;align-items:center}
+        :root {
+            --bg: #f4f6fb;
+            --card: #ffffff;
+            --accent: #5b54e8;
+            --accent-soft: rgba(91, 84, 232, 0.10);
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: rgba(16, 24, 40, 0.08);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Noto Sans TC", Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(180deg, var(--bg), #ffffff);
+            color: var(--text);
+            line-height: 1.65;
+        }
+        .container { max-width: 1000px; margin: 32px auto; padding: 20px; }
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(16, 24, 40, 0.06);
+        }
+
+        /* 頂部操作列 */
+        .toolbar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 16px;
+        }
+        .btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: none;
+            background: var(--accent);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid rgba(91, 84, 232, 0.35);
+        }
+        .btn-outline:hover { background: var(--accent-soft); }
+
+        /* 1. 個人基本資料與專業定位 */
+        header {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
         .profile-photo {
             width: 120px;
             height: 120px;
-            border-radius: 8px; /* 確保圓形 */
-            object-fit: cover; /* 確保圖片不變形 */
+            border-radius: 8px; /* 圓角方形 */
+            object-fit: cover;
             flex-shrink: 0;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
         }
-        
-        /* 標題和結構樣式 */
-        h1{margin:0;font-size:26px}
-        .subtitle{color:var(--muted);margin-top:6px}
-        .meta{margin-left:auto;text-align:right}
-        .contact-info { margin-top: 10px; font-size: 14px; }
-        .contact-info div { margin-bottom: 5px; }
-        .btn{padding:8px 12px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
-        main{display:grid;grid-template-columns:1fr 320px;gap:24px;margin-top:20px}
-        section, aside { padding: 18px; border-radius: 12px; border: 1px solid rgba(16,24,40,0.03); background: #fff; }
-        h2{margin:0 0 12px 0;font-size:16px; color: var(--accent); }
-        p{margin:0 0 8px 0;color:#222}
-        .muted{color:var(--muted);font-size:14px}
-        ul{padding-left:18px;margin:8px 0}
-        .skill-list{display:flex;flex-wrap:wrap;gap:8px; list-style: none; padding-left: 0; }
-        .skill{background:rgba(99,102,241,0.12);padding:6px 10px;border-radius:999px;font-size:13px; color: var(--accent); }
-        @media (max-width:880px){main{grid-template-columns:1fr;} .meta{text-align:left;margin-left:0}}
+        .header-main { flex: 1; }
+        h1 { margin: 0; font-size: 26px; letter-spacing: 0.5px; color: #111827; }
+        .subtitle { color: var(--accent); font-weight: 600; font-size: 15px; margin-top: 4px; }
+        .positioning { color: var(--muted); font-size: 14px; margin-top: 6px; }
+        .meta { text-align: right; min-width: 240px; }
+        .contact-info { font-size: 14px; }
+        .contact-info a { color: var(--accent); text-decoration: none; }
+        .contact-info a:hover { text-decoration: underline; }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .tag {
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* 內容網格 */
+        main {
+            display: grid;
+            grid-template-columns: 1fr 310px;
+            gap: 24px;
+            margin-top: 24px;
+        }
+        .block {
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #fff;
+            margin-bottom: 18px;
+        }
+        .block:last-child { margin-bottom: 0; }
+        h2 {
+            margin: 0 0 12px 0;
+            font-size: 16px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        h3 {
+            margin: 12px 0 6px 0;
+            font-size: 14px;
+            color: #374151;
+        }
+        p { margin: 0 0 8px 0; font-size: 14.5px; }
+        .muted { color: var(--muted); font-size: 13.5px; }
+
+        /* 時間軸項目 */
+        .exp-list { display: flex; flex-direction: column; gap: 14px; }
+        .exp-item {
+            padding-left: 14px;
+            border-left: 2px solid rgba(91, 84, 232, 0.25);
+        }
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .exp-title { font-weight: 700; font-size: 15px; color: #111827; }
+        .exp-date { font-size: 12.5px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+        .exp-item ul { margin: 6px 0 0 0; padding-left: 18px; font-size: 14px; }
+        .exp-item li { margin-bottom: 3px; }
+
+        /* 簡單清單 */
+        ul.clean-list { margin: 6px 0 0 0; padding-left: 18px; font-size: 14px; }
+        ul.clean-list li { margin-bottom: 6px; }
+
+        .edu-item { margin-bottom: 10px; }
+        .edu-item:last-child { margin-bottom: 0; }
+        .edu-school { font-weight: 700; font-size: 15px; color: #111827; }
+
+        footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        /* 響應式 */
+        @media (max-width: 860px) {
+            header { flex-direction: column; align-items: flex-start; }
+            .meta { text-align: left; min-width: 0; }
+            .skill-tags { justify-content: flex-start; }
+            main { grid-template-columns: 1fr; }
+        }
+
+        /* 列印 / 匯出 PDF 樣式 */
+        @media print {
+            body { background: #fff; }
+            .container { max-width: 100%; margin: 0; padding: 0; }
+            .card { box-shadow: none; padding: 12px 16px; border-radius: 0; }
+            .no-print { display: none !important; }
+            .block { break-inside: avoid; border: 1px solid #e5e7eb; padding: 14px; margin-bottom: 12px; }
+            main { grid-template-columns: 1fr 270px; gap: 16px; }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="card">
-            
+
+            <div class="toolbar no-print">
+                <button class="btn" onclick="window.print()">列印 / 另存為 PDF</button>
+            </div>
+
+            <!-- 1. 個人基本資料與專業定位 -->
             <header>
-                <img src="my_photo.jpeg" alt="個人頭像" class="profile-photo">
-                
-                <div>
+                <img src="my_photo.jpeg" alt="詹子萱個人頭像" class="profile-photo">
+
+                <div class="header-main">
                     <h1>詹子萱（Tzu‑Hsuan, Chan）</h1>
-                    <div class="subtitle">亞洲大學 經營管理系 · 大一</div>
-                    <div class="muted">目標：結合企業管理與表演藝術經驗，投入活動策劃 / 文化管理 / 企劃類職務</div>
+                    <div class="subtitle">亞洲大學 經營管理學系 · 大二</div>
+                    <div class="positioning">專業定位：結合企業管理與表演藝術背景，專注於活動策劃、跨文化團隊協作與企劃執行</div>
                 </div>
 
                 <div class="meta">
@@ -59,100 +205,248 @@
                         <div class="muted">聯絡資訊</div>
                         <div>電子郵件：<a href="mailto:jennazhan26@gmail.com">jennazhan26@gmail.com</a></div>
                     </div>
-                    <div class="contact-info">
-                        <div class="muted">技能標籤</div>
-                        <ul class="skill-list">
-                            <span class="skill">企劃與活動統籌</span>
-                            <span class="skill">影片採訪/剪輯</span>
-                            <span class="skill">溝通協調</span>
-                            <span class="skill">簡報&演說</span>
-                        </ul>
+                    <div class="skill-tags">
+                        <span class="tag">企劃與活動統籌</span>
+                        <span class="tag">跨文化團隊領導</span>
+                        <span class="tag">商業分析與簡報</span>
+                        <span class="tag">AI 工具應用</span>
                     </div>
                 </div>
             </header>
 
             <main>
+                <!-- 左側主欄 -->
                 <section>
-                    <h2>自我介紹</h2>
-                    <p>我叫詹子萱，現為亞洲大學經營管理系一年級學生。從小受母親影響熱愛自我管理與承擔責任，並在高中投入表演藝術與影展策劃，擁有舞台表演、活動統籌與紀錄片拍攝經驗。喜歡透過實作把想法變成可看見的成果，擅長跨團隊溝通與時間管理。</p>
-
-                    <h2 style="margin-top:16px">教育背景</h2>
-                    <div class="timeline">
-                        <div class="item">亞洲大學 — 經營管理系（在學） · 2025.09 — 現在</div>
-                        <div class="item">新民高中 — 表演藝術科（畢業） · 2021 — 2025</div>
+                    <!-- 2. 個人簡介 -->
+                    <div class="block">
+                        <h2>個人簡介</h2>
+                        <p>現就讀亞洲大學經營管理學系二年級，畢業於新民高中表演藝術科。高中時期累積班級幹部、論壇策展、大型活動主持與畢業製作行政統籌等經驗；進入大學後持續投入跨文化團隊合作、海外服務學習與 AI 視覺創作，並於 BI 分析報告取得滿分表現。擅長溝通協調、團隊領導與專案規劃，期許能將管理思維與舞台表現力結合於實務工作中。</p>
                     </div>
 
-                    <h2 style="margin-top:16px">專業與專案經驗</h2>
-                    <ul>
-                        <li><strong>校園午餐團膳紀錄片（拍攝中）</strong> — 負責採訪、訪談與內容結構規劃。</li>
-                        <li><strong>全國青少年影展 — 統籌</strong> — 負責整體節目安排、工作組分工與放映流程。</li>
-                        <li><strong>畢業製作行政組組長</strong> — 協調兩班合作、節目排程、後勤與示演溝通。</li>
-                    </ul>
+                    <!-- 4. 大學活動與實務經歷 -->
+                    <div class="block">
+                        <h2>大學活動與實務經歷</h2>
+                        <div class="exp-list">
+                            <div class="exp-item">
+                                <div class="exp-header">
+                                    <span class="exp-title">大一新生合唱比賽（指導協助）</span>
+                                    <span class="exp-date">2026.12.02</span>
+                                </div>
+                                <ul>
+                                    <li>協助指導系上大一新生合唱團隊，落實經驗傳承、團隊指導與活動協助。</li>
+                                    <li>團隊最終獲頒跨界創意獎。</li>
+                                </ul>
+                            </div>
 
-                    <h2 style="margin-top:16px">表演與領導</h2>
-                    <ul>
-                        <li>擔任歌唱比賽、表演節目主唱，並多次參與校內外展演。</li>
-                        <li>策展與擔任活動統籌，帶領團隊完成影展與公演。</li>
-                    </ul>
+                            <div class="exp-item">
+                                <div class="exp-header">
+                                    <span class="exp-title">亞洲大學管理暨社會科學學院「人工智慧與管理AI生成海報競賽」</span>
+                                    <span class="exp-date">2026.10.28</span>
+                                </div>
+                                <ul>
+                                    <li>結合創意發想、AI 工具應用與視覺設計能力完成參賽作品。</li>
+                                    <li>於競賽中榮獲第二名。</li>
+                                </ul>
+                            </div>
 
-                    <h2 style="margin-top:16px">語言能力</h2>
-                    <ul>
-                        <li>中文（母語）</li>
-                        <li>英文（中等，可做課堂簡短發言與基本商務書信）</li>
-                    </ul>
+                            <div class="exp-item">
+                                <div class="exp-header">
+                                    <span class="exp-title">馬來西亞海外服務學習（A-PBL 小組組長）</span>
+                                    <span class="exp-date">2026.07</span>
+                                </div>
+                                <ul>
+                                    <li>參與亞洲大學海外服務學習並擔任 A-PBL 小組組長，執行台味布袋戲相關專案。</li>
+                                    <li>實地接觸 UCSI、TAR 及巴生福愛之家等交流與服務場域。</li>
+                                </ul>
+                            </div>
 
+                            <div class="exp-item">
+                                <div class="exp-header">
+                                    <span class="exp-title">《經濟日報》2025 大師論壇</span>
+                                    <span class="exp-date">2025.12.16</span>
+                                </div>
+                                <ul>
+                                    <li>參與大師論壇，累積對企業經營與產業趨勢的認識。</li>
+                                </ul>
+                            </div>
+
+                            <div class="exp-item">
+                                <div class="exp-header">
+                                    <span class="exp-title">大一新生合唱比賽（隊長）</span>
+                                    <span class="exp-date">2025.12.03</span>
+                                </div>
+                                <ul>
+                                    <li>擔任隊長並帶領越南專班同學參賽，展現團隊領導、溝通協調及跨文化合作能力。</li>
+                                    <li>團隊獲得特別獎。</li>
+                                </ul>
+                            </div>
+
+                            <div class="exp-item">
+                                <div class="exp-header">
+                                    <span class="exp-title">大學課程與學習成果</span>
+                                    <span class="exp-date">在學期間</span>
+                                </div>
+                                <ul>
+                                    <li>完成 BI 分析報告並獲得 100 分，具備基礎商業分析、資料整理及簡報能力。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. 高中領導與活動經歷 -->
+                    <div class="block">
+                        <h2>高中領導與活動經歷</h2>
+                        <div class="exp-list">
+                            <div class="exp-item">
+                                <div class="exp-header">
+                                    <span class="exp-title">高三畢業製作 — 行政組組長</span>
+                                    <span class="exp-date">高中時期</span>
+                                </div>
+                                <ul>
+                                    <li>負責跨班協調、節目排程、後勤支援與演出溝通。</li>
+                                </ul>
+                            </div>
+
+                            <div class="exp-item">
+                                <div class="exp-header">
+                                    <span class="exp-title">台中國際踩舞嘉年華</span>
+                                    <span class="exp-date">高中時期</span>
+                                </div>
+                                <ul>
+                                    <li>擔任活動主持，並參與《All That Jazz》演出。</li>
+                                </ul>
+                            </div>
+
+                            <div class="exp-item">
+                                <div class="exp-header">
+                                    <span class="exp-title">拓凱全國青少年高峰論壇 — 司儀</span>
+                                    <span class="exp-date">2023</span>
+                                </div>
+                            </div>
+
+                            <div class="exp-item">
+                                <div class="exp-header">
+                                    <span class="exp-title">衛武營青少年戲劇營</span>
+                                    <span class="exp-date">2023</span>
+                                </div>
+                            </div>
+
+                            <div class="exp-item">
+                                <div class="exp-header">
+                                    <span class="exp-title">海德論壇社 / 新民論壇第三屆</span>
+                                    <span class="exp-date">高中時期</span>
+                                </div>
+                                <ul>
+                                    <li>參與社團運作及新民論壇第三屆活動策展。</li>
+                                </ul>
+                            </div>
+
+                            <div class="exp-item">
+                                <div class="exp-header">
+                                    <span class="exp-title">班級幹部經歷</span>
+                                    <span class="exp-date">2021 — 2023</span>
+                                </div>
+                                <ul>
+                                    <li>高一擔任班長、高二擔任副班長。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
                 </section>
 
+                <!-- 右側邊欄 -->
                 <aside>
-                    <h2>重要亮點</h2>
-                    <ul>
-                        <li>影展統籌：規劃五個工作組並成功播放獲獎影片</li>
-                        <li>畢製行政組長：跨班協調、排程與執行</li>
-                        <li>紀錄片採訪：已訪談三位受訪者（兩位老師、一位廠商代表）</li>
-                        <li>校慶歌唱比賽第二名（2024）</li>
-                    </ul>
-                    
-                    <h2 style="margin-top:14px">技能細節</h2>
-                    <div class="muted">影片與多媒體</div>
-                    <ul>
-                        <li>採訪 / 逐字稿整理 / 影片剪輯（基本剪輯工具）</li>
-                    </ul>
-                    <div class="muted" style="margin-top:8px">軟技能</div>
-                    <ul>
-                        <li>團隊協作、溝通、時間管理、活動企劃</li>
-                    </ul>
+                    <!-- 3. 教育背景 -->
+                    <div class="block">
+                        <h2>教育背景</h2>
+                        <div class="edu-item">
+                            <div class="edu-school">亞洲大學</div>
+                            <div class="muted">經營管理學系（在學，大二）</div>
+                            <div class="muted">2025.09 — 現在</div>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-school">新民高中</div>
+                            <div class="muted">表演藝術科（畢業）</div>
+                            <div class="muted">2021 — 2025</div>
+                        </div>
+                    </div>
 
-                    <h2 style="margin-top:14px">興趣／其他</h2>
-                    <ul>
-                        <li>劇場與表演藝術</li>
-                        <li>旅行、紀實攝影</li>
-                    </ul>
+                    <!-- 6. 競賽及獲獎紀錄 -->
+                    <div class="block">
+                        <h2>競賽及獲獎紀錄</h2>
 
-                    <h2 style="margin-top:14px">作品連結</h2>
-                    <p class="muted">（可將影片、作品集或影片連結放在這裡）</p>
-                    <button class="btn" onclick="setPortfolioLink(event)">設定作品連結</button>
+                        <h3>大學時期</h3>
+                        <ul class="clean-list">
+                            <li><strong>2026.12.02</strong>｜大一新生合唱比賽 — <strong>跨界創意獎</strong>（協助指導）</li>
+                            <li><strong>2026.10.28</strong>｜亞洲大學管理暨社會科學學院「人工智慧與管理AI生成海報競賽」 — <strong>第二名</strong></li>
+                            <li><strong>2025.12.03</strong>｜大一新生合唱比賽 — <strong>特別獎</strong>（隊長）</li>
+                        </ul>
+
+                        <h3>高中時期</h3>
+                        <ul class="clean-list">
+                            <li><strong>2025.06.02</strong>｜獲頒<strong>市長獎狀</strong></li>
+                            <li><strong>2024</strong>｜新民高中 88 週年校慶歌唱比賽 — <strong>第二名</strong></li>
+                        </ul>
+                    </div>
+
+                    <!-- 7. 專業技能 -->
+                    <div class="block">
+                        <h2>專業技能</h2>
+                        <h3>企劃與管理</h3>
+                        <ul class="clean-list">
+                            <li>活動策展與流程統籌</li>
+                            <li>團隊領導與經驗傳承</li>
+                            <li>跨文化溝通協調</li>
+                            <li>司儀主持與簡報表達</li>
+                        </ul>
+
+                        <h3>分析與數位工具</h3>
+                        <ul class="clean-list">
+                            <li>基礎商業分析與 BI 分析報告</li>
+                            <li>資料整理與簡報製作</li>
+                            <li>AI 生成工具應用與基礎視覺設計</li>
+                        </ul>
+
+                        <h3>影音與採訪</h3>
+                        <ul class="clean-list">
+                            <li>採訪、逐字稿整理與基礎影片剪輯</li>
+                        </ul>
+                    </div>
+
+                    <!-- 8. 語言能力 -->
+                    <div class="block">
+                        <h2>語言能力</h2>
+                        <ul class="clean-list">
+                            <li><strong>中文</strong>：母語</li>
+                            <li><strong>英文</strong>：中等（可進行課堂簡短發言與基本商務書信）</li>
+                        </ul>
+                    </div>
+
+                    <!-- 作品連結 -->
+                    <div class="block no-print">
+                        <h2>作品連結</h2>
+                        <p class="muted" id="portfolioDisplay">（可設定影片、作品集或報告連結）</p>
+                        <button class="btn btn-outline" onclick="setPortfolioLink(event)">設定作品連結</button>
+                    </div>
                 </aside>
             </main>
 
             <footer>
-                <div class="muted">此履歷表使用單一 HTML 檔案製作並發佈於 GitHub Pages。</div>
+                此履歷表使用單一 HTML 檔案製作，並發佈於 GitHub Pages。
             </footer>
         </div>
     </div>
 
     <script>
-        function setPortfolioLink(e){
+        function setPortfolioLink(e) {
             e.preventDefault();
-            const url = prompt('請輸入作品集或影片連結 (以 https:// 開頭)：');
-            if(url){
-                e.target.textContent = url;
-                e.target.outerHTML = `<p><a href="${url}" target="_blank">${url}</a></p>`;
+            const url = prompt('請輸入作品集或影片連結（以 https:// 開頭）：');
+            if (url && url.trim()) {
+                const safeUrl = url.trim();
+                const display = document.getElementById('portfolioDisplay');
+                display.innerHTML = `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--accent); word-break: break-all;">${safeUrl}</a>`;
             }
-        };
-        // 匯出 PDF 功能
-        document.querySelector('body').onload = () => {
-             document.querySelector('main').insertAdjacentHTML('beforebegin', '<button class="btn" onclick="window.print()" style="margin-bottom:15px">列印 / 另存為 PDF</button>');
-        };
+        }
     </script>
 </body>
 </html>
